@@ -1,3 +1,4 @@
+//1 - Question
 // function regidster(duration) {
 //     return new Promise((resolve, reject) => {
 //         if(duration >= 3000){
@@ -17,7 +18,7 @@
 // }).catch((err)=>{
 //     console.log("Error")
 // })
-//2
+//2 - Question
 // function placeOrder(){
 //     let name =  document.getElementById("username").value
 //     let  rstname = document.getElementById("restname").value
@@ -86,7 +87,7 @@
 //     }
 
 // }
-//3
+//3 - Question
 // async function main(){
 //     try{
 //         let fdata = await fetch("https://jsonplaceholder.typicode.com/users");
@@ -109,7 +110,7 @@
 //         console.log(err);
 //     }
 // }
-//4
+//4 - Question
 
 // async function main(){
 //     try{
@@ -132,6 +133,8 @@
 //         console.log(err);
 //     }
 // // }
+
+//5 - Question
 // let dayarray = [];
 //     let temparray = [];
 // let chart = null;
@@ -189,7 +192,7 @@
 //     console.log(err);
 //   }
 // }
-
+//6 - Question
 async function main() {
   try {
     let username = document.getElementById("gitname").value;
