@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Promise</title>
     <style>
+      .container{
+        width: 90%;
+        margin:auto;
+        margin-top: 30px;
+      }
         tr,td{
             border: 2px solid black;
         
@@ -23,6 +28,10 @@
       <input type="text" id="city" /><br>
       <button onclick="main()"
     >Submit</button>
+    <button onclick="lineChart()"
+    >Line Chart</button>
+    <button onclick="pieChart()"
+    >Pie chart</button>
       <div class="table">
         <table>
             <th>
@@ -48,6 +57,12 @@
     <div>
     <canvas id="myChart"></canvas>
     </div>
+     <label for="gitname">Enter the Github user  name</label>
+      <input type="text" id="gitname" /><br>
+      <button onclick="main()"
+    >Submit</button>
+    <div id="repolist"></div>
+
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="./index.js"></script>
   </body>

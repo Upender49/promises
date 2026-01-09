@@ -8,7 +8,7 @@
 //             setTimeout(() => {
 //                 console.log("Student registered");
 //                 resolve("Done");
-//             }, 1000);
+//             }, duration);
 //         }
 //     });
 // }
@@ -74,7 +74,7 @@
 //         let prom3 = await PrepareFood()
 //         let prom4 = await assignDelivaryPartner()
 //         let prom5 = await DeliverOrder()
-    
+
 //         console.log(prom1);
 //         console.log(prom2);
 //         console.log(prom3);
@@ -126,62 +126,98 @@
 //         //     <p> pressure : ${data.main.pressure}</p>
 //         // `
 //         // document.getElementById("wheather").innerHTML = dom;
-      
+
 //     }
 //     catch(err){
 //         console.log(err);
 //     }
+// // }
+// let dayarray = [];
+//     let temparray = [];
+// let chart = null;
+// function graphname(type, labels, data) {
+//   const ctx = document.getElementById("myChart");
+//   if (chart) {
+//     chart.destroy();
+//   }
+//    chart = new Chart(ctx, {
+//     type: type,
+//     data: {
+//       labels: labels,
+//       datasets: [
+//         {
+//           label: "# of Votes",
+//           data: data,
+//           borderWidth: 1,
+//         },
+//       ],
+//     },
+//     options: {
+//       scales: {
+//         y: {
+//           beginAtZero: true,
+//         },
+//       },
+//     },
+//   });
+// }
+// function lineChart() {
+//   graphname("line", dayarray, temparray);
+// }
+//
+// function pieChart() {
+//   graphname("pie", dayarray, temparray);
+// }
+//
+// async function main() {
+//   try {
+//     let city = document.getElementById("city").value;
+//     let fdata = await fetch(
+//       `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=cc6ad2d8611d82b5dfe1b398fe3fc0f0&units=metric`
+//     );
+//     let data = await fdata.json();
+//     let newdata = data.list;
+//
+//     for (let i = 0; i < newdata.length; i += 8) {
+//       let ele = newdata[i];
+//       dayarray.push(ele.dt_txt.split(" ")[0]);
+//       temparray.push(ele.main.temp);
+//       console.log(ele);
+//     }
+//     graphname("bar", dayarray, temparray);
+//   } catch (err) {
+//     console.log(err);
+//   }
 // }
 
-  const ctx = document.getElementById('myChart');
+async function main() {
+  try {
+    let username = document.getElementById("gitname").value;
+    let repolist = document.getElementById("repolist");
 
-  let chart = new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
-      datasets: [{
-        label: '# of Votes',
-        data: [12, 19, 3, 5, 2, 3],
-        borderWidth: 1
-      }]
-    },
-    options: {
-      scales: {
-        y: {
-          beginAtZero: true
-        }
-      }
-    }
-  });
-  async function main(){
-    try{
-        let city =  document.getElementById("city").value
-        let fdata = await fetch(`https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=cc6ad2d8611d82b5dfe1b398fe3fc0f0&units=metric`);
-        let data = await fdata.json();
-        let newdata = data.list
-        let dayarray = [];
-        let temparray = [];
-        newdata.forEach((ele) => {
-            dayarray.push(ele.dt_txt.split(" ")[0])
-            temparray.push(ele.main.temp)
-            console.log(ele)
-        });
-        chart.data.datasets[0].data = temparray;
-        chart.data.labels = dayarray;
-        chart.update();
-        //updateChart()
-        // let dom = "";
-        //  dom += `
-        //     <p> Temperature : ${data.main.temp}</p>
-        //     <p> Feels like : ${data.main.feels_like}</p>
-        //     <p> temp_min : ${data.main.temp_min}</p>
-        //     <p> temp_max : ${data.main.temp_max}</p>
-        //     <p> pressure : ${data.main.pressure}</p>
-        // `
-        // document.getElementById("wheather").innerHTML = dom;
-      
-    }
-    catch(err){
-        console.log(err);
-    }
+    let fdata = await fetch(`https://api.github.com/users/${username}/repos `);
+    let data = await fdata.json();
+    console.log(data);
+    let html = "";
+    data.forEach((repo) => {
+      console.log(repo.name);
+      html += `
+        <div class="repo">
+          <h3>${repo.name}</h3>
+          <p><b>Description:</b> ${repo.description || "No description"}</p>
+          <p><b>Language:</b> ${repo.language || "Not specified"}</p>
+          <a href="${repo.html_url}" target="_blank">View Repository</a>
+        </div>
+      `;
+    });
+    repolist.innerHTML = html;
+    // for (let i = 0; i < newdata.length; i += 8) {
+    //   let ele = newdata[i];
+    //   dayarray.push(ele.dt_txt.split(" ")[0]);
+    //   temparray.push(ele.main.temp);
+    //   console.log(ele);
+    // }
+  } catch (err) {
+    console.log(err);
+  }
 }
